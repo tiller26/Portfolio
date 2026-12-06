@@ -1,0 +1,87 @@
+@page "/academics"
+
+<PageTitle>Academics</PageTitle>
+<section class="page-section">
+    <div class="container">
+        <div class="page-header" data-reveal>
+            <span class="badge-pill badge-teal">Academics</span>
+            <h1 class="page-title"><AnimatedText Text="Educational Background" /></h1>
+            <div class="page-sub"><p>My academic journey, courses, and educational achievements that have shaped my technical expertise.</p></div>
+        </div>
+
+        <!-- Education -->
+        <div class="mb-24">
+            <h2 class="h2-lg mb-12 center" data-reveal style="@Fx.D(.2)">Education</h2>
+            <div class="flex flex-wrap justify-center gap-8">
+                @for (var i = 0; i < PortfolioData.Education.Length; i++)
+                {
+                    var edu = PortfolioData.Education[i];
+                    <div data-reveal style="@Fx.D(0.3 + i * 0.2)">
+                        <div class="glass-panel edu-card lift">
+                            <div class="flex items-center mb-4">
+                                <div class="icon-box icon-box-teal mr-4"><Icon Name="graduation-cap" Class="ico-6 text-teal" /></div>
+                                <h3 class="edu-degree">@edu.Degree</h3>
+                            </div>
+                            <div class="mb-4">
+                                <div class="edu-inst">@edu.Institution</div>
+                                <p class="muted">@edu.Field</p>
+                                <div class="edu-meta">
+                                    <div><Icon Name="calendar" Class="ico-4 mr-1" />@edu.Duration</div>
+                                    <div><Icon Name="map-pin" Class="ico-4 mr-1" />@edu.Location</div>
+                                    <div><Icon Name="award" Class="ico-4 mr-1" />CGPA: @edu.Cgpa</div>
+                                </div>
+                            </div>
+                            <ul class="bullet-list">
+                                @foreach (var d in edu.Details)
+                                {
+                                    <li>@d</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Key courses -->
+        <div class="mb-24" data-reveal style="@Fx.D(.2)">
+            <h2 class="h2-lg mb-12 center">Key Courses</h2>
+            <div class="glass-panel p-10 hoverable">
+                <div class="center-flex mb-8">
+                    <div class="icon-box icon-box-teal round p-4"><Icon Name="book-open" Class="ico-8 text-teal" /></div>
+                </div>
+                <div class="grid grid-3-sm gap-6">
+                    @foreach (var course in PortfolioData.CourseHighlights)
+                    {
+                        <div class="course-chip"><span class="dot"></span><span>@course</span></div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Certifications -->
+        <div data-reveal>
+            <h2 class="h2-lg mb-12 center">Certifications</h2>
+            <div class="grid grid-2-md gap-6">
+                @for (var i = 0; i < PortfolioData.Certifications.Length; i++)
+                {
+                    var c = PortfolioData.Certifications[i];
+                    <div class="glass-panel cert-card lift-sm" data-reveal="@(i % 2 == 0 ? "left" : "right")" style="@Fx.D(i * 0.1)">
+                        <div class="flex items-start">
+                            <div class="icon-box icon-box-teal mr-4 mt-1"><Icon Name="award" Class="ico-6 text-teal" /></div>
+                            <div>
+                                <h3 class="cert-name">@c.Name</h3>
+                                <div class="cert-meta">
+                                    <Icon Name="school" Class="ico-4 mr-1" /><span>@c.Issuer</span>
+                                    <span class="mx-2">•</span>
+                                    <Icon Name="calendar" Class="ico-4 mr-1" /><span>@c.Date</span>
+                                </div>
+                                <p class="muted">@c.Description</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

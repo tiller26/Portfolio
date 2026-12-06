@@ -1,0 +1,15 @@
+<div class="page-header" data-reveal>
+    <span class="badge-pill @BadgeClass">@Badge</span>
+    <h1 class="page-title @TitleClass"><AnimatedText Text="@Title" /></h1>
+    <div class="page-sub">
+        <p>@Subtitle</p>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Badge { get; set; } = "";
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Subtitle { get; set; } = "";
+    [Parameter] public string BadgeClass { get; set; } = "badge-purple";
+    [Parameter] public string? TitleClass { get; set; }
+}

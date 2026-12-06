@@ -1,0 +1,43 @@
+@page "/resume"
+
+<PageTitle>Resume</PageTitle>
+
+<section class="page-section">
+    <div class="container">
+        <div class="page-header" data-reveal>
+            <span class="badge-pill badge-purple badge-border">Resume</span>
+            <h1 class="page-title text-white"><AnimatedText Text="Professional Experience" /></h1>
+            <div class="page-sub">
+                <p>
+                    I'm an aspiring developer specializing in web development, AI, and machine learning.
+                    My goal is to leverage these technologies to create innovative solutions for real-world problems.
+                </p>
+            </div>
+        </div>
+
+        <div class="center-flex mb-12" data-reveal style="@Fx.D(.1)">
+            <a href="resume.pdf" download="Matlokotsi_TE_CV.pdf" class="btn btn-purple btn-download">
+                <Icon Name="download" Class="ico-5 mr-2" /> Download Resume
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+@code {
+    private string activeTab = "skills";
+    private string skillFilter = "All";
+
+    private static readonly (string Id, string Icon, string Label)[] tabs =
+    {
+        ("skills", "code", "Skills"),
+        ("education", "graduation-cap", "Education"),
+        ("experience", "briefcase", "Experience"),
+        ("projects", "code", "Projects"),
+        ("certifications", "award", "Certifications"),
+    };
+
+    private IEnumerable<TechnicalSkill> VisibleSkills =>
+        PortfolioData.TechnicalSkills.Where(s => skillFilter == "All" || s.Category == skillFilter);
+}

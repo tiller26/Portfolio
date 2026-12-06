@@ -1,0 +1,98 @@
+@page "/projects"
+
+<PageTitle>Projects</PageTitle>
+
+<section class="page-section">
+    <div class="container">
+        <PageHeader Badge="Portfolio" Title="My Projects"
+                    Subtitle="Explore a collection of my recent work across various technologies and domains." />
+
+        <!-- Filter and search -->
+        <div class="mb-12" data-reveal style="@Fx.D(.2)">
+            <div class="glass-panel filter-bar">
+                <div class="filter-left">
+                    <Icon Name="filter" Class="ico-5 text-muted mr-2" />
+                    <span class="filter-label">Filter:</span>
+                    <div class="tag-row">
+                        @foreach (var (id, name) in PortfolioData.ProjectCategories)
+                        {
+                            var categoryId = id;
+                            <button type="button" class="chip @(filter == categoryId ? "active" : null)" @onclick="() => filter = categoryId">@name</button>
+                        }
+                    </div>
+                </div>
+
+                <div class="search-box">
+                    <span class="search-icon"><Icon Name="search" Class="ico-4 text-muted" /></span>
+                    <input type="text" placeholder="Search projects..." @bind="searchTerm" @bind:event="oninput" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects grid -->
+        <div class="grid grid-3-lg gap-8">
+            @if (Filtered.Any())
+            {
+                @foreach (var p in Filtered)
+                {
+                    <div @key="p.Id" class="glass-panel project-card" data-reveal>
+                        <div class="project-img h-48 relative">
+                            <div class="category-pill">
+                                <Icon Name="@PortfolioData.CategoryIcon(p.Category)" Class="ico-5" />
+                                <span class="ml-15 capitalize">@PortfolioData.CategoryName(p.Category)</span>
+                            </div>
+                            <img src="@p.Image" alt="@p.Title" loading="lazy" />
+                        </div>
+                        <div class="p-6 grow">
+                            <h3 class="project-title">@p.Title</h3>
+                            <p class="muted mb-4">@p.Description</p>
+                            <div class="tag-row mb-6">
+                                @foreach (var tag in p.Tags)
+                                {
+                                    <span class="tag tag-hover">@tag</span>
+                                }
+                            </div>
+                            <div class="center-flex">
+                                <a href="@p.Code" target="_blank" rel="noopener noreferrer" class="link-muted link-purple">
+                                    <Icon Name="github" Class="ico-4 mr-15" /> Source Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="glass-panel empty-state">
+                    <p>No projects found matching your criteria.</p>
+                    <button type="button" class="btn btn-purple btn-sm mt-4" @onclick="Clear">Clear Filters</button>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    private string filter = "all";
+    private string searchTerm = "";
+
+    private IEnumerable<Project> Filtered
+    {
+        get
+        {
+            var term = searchTerm.Trim();
+            return PortfolioData.Projects.Where(p =>
+                (filter == "all" || p.Category == filter) &&
+                (term.Length == 0
+                    || p.Title.Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || p.Description.Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || p.Tags.Any(t => t.Contains(term, StringComparison.OrdinalIgnoreCase))));
+        }
+    }
+
+    private void Clear()
+    {
+        filter = "all";
+        searchTerm = "";
+    }
+}

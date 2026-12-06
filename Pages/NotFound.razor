@@ -1,0 +1,28 @@
+@page "/not-found"
+@layout MainLayout
+
+<PageTitle>Page Not Found</PageTitle>
+
+<div class="notfound-wrap">
+    <div class="glass-panel notfound-card" data-reveal="scale">
+        <h1 class="nf-code">404</h1>
+        <h2 class="nf-title">Page Not Found</h2>
+        <p class="muted mb-8">The page you are looking for doesn't exist or has been moved.</p>
+
+        <div class="nf-actions">
+            <a href="" class="btn btn-purple"><Icon Name="home" Class="ico-5 mr-2" />Back to Home</a>
+            <a href="javascript:history.back()" class="btn btn-secondary"><Icon Name="arrow-left" Class="ico-5 mr-2" />Go Back</a>
+        </div>
+
+        <div class="nf-why">
+            <span class="nf-why-trigger" tabindex="0"><Icon Name="info" Class="ico-4 mr-1" /><span>Why am I seeing this page?</span></span>
+            <div class="nf-why-card">
+                <h4>404 Not Found Error</h4>
+                <p>
+                    This error occurs when you try to visit a URL that doesn't exist on this website.
+                    The page might have been moved, deleted, or you may have mistyped the address.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

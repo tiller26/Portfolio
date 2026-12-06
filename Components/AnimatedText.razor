@@ -1,0 +1,14 @@
+@* Character-by-character headline animation (replaces the framer-motion AnimatedText). *@
+<span class="@Class" aria-label="@Text">
+    @{ var i = 0; }
+    @foreach (var ch in Text)
+    {
+        <span class="char" aria-hidden="true" style="animation-delay:@((0.04 + i * 0.03).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))s">@(ch == ' ' ? " " : ch.ToString())</span>
+        i++;
+    }
+</span>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public string? Class { get; set; }
+}

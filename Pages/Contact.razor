@@ -1,0 +1,148 @@
+@page "/contact"
+@inject IJSRuntime JS
+
+<PageTitle>Contact</PageTitle>
+
+<section class="page-section contact-section">
+    <div class="container narrow-6">
+        <div class="page-header page-header-sm" data-reveal>
+            <span class="badge-pill badge-purple mb-3">Get In Touch</span>
+            <h1 class="page-title-sm"><AnimatedText Text="Let's Connect" /></h1>
+            <div class="page-sub page-sub-sm">
+                <p>Got a project in mind? Drop me a message and let's create something amazing together!</p>
+            </div>
+        </div>
+
+        <div class="grid grid-2-lg gap-8 narrow-5">
+            <!-- Contact info -->
+            <div class="space-y-6" data-reveal="left" style="@Fx.D(.2)">
+                <div class="glass-panel p-6">
+                    <h2 class="contact-h2">Contact Information</h2>
+
+                    <div class="space-y-4 mb-6">
+                        <a href="mailto:@SiteInfo.Email" class="contact-row">
+                            <div class="icon-box icon-box-purple sm mr-3"><Icon Name="mail" Class="ico-5 text-purple" /></div>
+                            <div><h3>Email</h3><p>@SiteInfo.Email</p></div>
+                        </a>
+                        <a href="https://maps.google.com/?q=Bengaluru" target="_blank" rel="noopener noreferrer" class="contact-row">
+                            <div class="icon-box icon-box-purple sm mr-3"><Icon Name="map-pin" Class="ico-5 text-purple" /></div>
+                            <div><h3>Location</h3><p>@SiteInfo.Location</p></div>
+                        </a>
+                    </div>
+
+                    <div>
+                        <h3 class="contact-h3">Social Media</h3>
+                        <div class="flex gap-3">
+                            <a href="@SiteInfo.GitHub" target="_blank" rel="noopener noreferrer" class="social-square" aria-label="GitHub"><Icon Name="github" Class="ico-5" /></a>
+                            <a href="@SiteInfo.LinkedIn" target="_blank" rel="noopener noreferrer" class="social-square" aria-label="LinkedIn"><Icon Name="linkedin" Class="ico-5" /></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-4">
+                    <h3 class="contact-h3 mb-2">Response Time</h3>
+                    <p class="text-sm muted">I typically reply within 24 hours during business days.</p>
+                </div>
+            </div>
+
+            <!-- Contact form -->
+            <div data-reveal="right" style="@Fx.D(.2)">
+                <div class="glass-panel p-6">
+                    @if (sent)
+                    {
+                        <div class="alert alert-success" role="status">
+                            <strong>Your email app should now be open.</strong>
+                            <span>Your message is filled in &mdash; press Send there to deliver it.</span>
+                        </div>
+                    }
+
+                    <EditForm Model="input" OnValidSubmit="SubmitAsync" class="space-y-4" novalidate>
+                        <DataAnnotationsValidator />
+
+                        <div class="grid grid-2-md gap-4">
+                            <div class="field">
+                                <label for="name">Your Name</label>
+                                <div class="input-wrap">
+                                    <Icon Name="user" Class="ico-4 input-icon" />
+                                    <InputText id="name" @bind-Value="input.Name" placeholder="John Doe" autocomplete="name" />
+                                </div>
+                                <ValidationMessage For="() => input.Name" />
+                            </div>
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <div class="input-wrap">
+                                    <Icon Name="mail" Class="ico-4 input-icon" />
+                                    <InputText id="email" @bind-Value="input.Email" placeholder="you@example.com" autocomplete="email" />
+                                </div>
+                                <ValidationMessage For="() => input.Email" />
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="subject">Subject</label>
+                            <div class="input-wrap">
+                                <Icon Name="file-text" Class="ico-4 input-icon" />
+                                <InputText id="subject" @bind-Value="input.Subject" placeholder="Project inquiry / Job opportunity / Collaboration..." />
+                            </div>
+                            <ValidationMessage For="() => input.Subject" />
+                        </div>
+
+                        <div class="field">
+                            <label for="message">Message</label>
+                            <div class="input-wrap">
+                                <Icon Name="message-square" Class="ico-4 input-icon input-icon-top" />
+                                <InputTextArea id="message" @bind-Value="input.Message" rows="4" placeholder="Tell me more about your project, your timeline, and what you're looking to achieve..." />
+                            </div>
+                            <ValidationMessage For="() => input.Message" />
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="btn btn-purple btn-block">
+                                <Icon Name="send" Class="ico-4 mr-2" /><span>Send Message</span>
+                            </button>
+                        </div>
+
+                        <p class="privacy-note">I value your privacy. Your information will never be shared with third parties.</p>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    private readonly ContactInput input = new();
+    private bool sent;
+
+    // A WebAssembly site has no server, so the form hands the message to the visitor's email app (mailto:).
+    // Swap this for an HttpClient call to your own API / Formspree / Azure Function to deliver messages directly.
+    private async Task SubmitAsync()
+    {
+        var subject = Uri.EscapeDataString(input.Subject.Trim());
+        var body = Uri.EscapeDataString($"{input.Message.Trim()}\n\n— {input.Name.Trim()} ({input.Email.Trim()})");
+        await JS.InvokeVoidAsync("portfolio.openMail", $"mailto:{SiteInfo.Email}?subject={subject}&body={body}");
+
+        sent = true;
+        input.Name = input.Email = input.Subject = input.Message = string.Empty;
+    }
+
+    private sealed class ContactInput
+    {
+        [Required(ErrorMessage = "Please enter your name.")]
+        [StringLength(100)]
+        public string Name { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please enter your email.")]
+        [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
+        [StringLength(200)]
+        public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please enter a subject.")]
+        [StringLength(200)]
+        public string Subject { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please enter a message.")]
+        [StringLength(4000, ErrorMessage = "Message must be 4000 characters or fewer.")]
+        public string Message { get; set; } = string.Empty;
+    }
+}

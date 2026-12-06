@@ -1,0 +1,77 @@
+@page "/about"
+
+<PageTitle>About</PageTitle>
+<section class="page-section">
+    <div class="container">
+        <PageHeader Badge="About Me" Title="Know Who I Am" Subtitle="I’m a Computer Science student passionate about creating innovative solutions through programming and technology." />
+
+        <div class="grid grid-2-lg gap-12 items-center mb-24">
+            <div data-reveal="left" style="@Fx.D(.2)">
+                <div class="glass-panel p-8 h-full hoverable">
+                    <div class="portrait">
+                        <div class="portrait-tint"></div>
+                        <img src="uploads/me.jpg" alt="Profile" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex-col-center" data-reveal="right" style="@Fx.D(.3)">
+                <h2 class="h2-lg mb-6"><AnimatedText Text="Who am I?" /></h2>
+                <div class="prose-muted">
+                    <p>
+                        I'm <span class="name-hover">@SiteInfo.Name</span>, a BSc Honours in Computer Science student specializing in AI & Machine Learning at the University of Johannesburg.
+                    </p>
+                    <p>
+                        My journey in programming began with an interest in solving complex problems. This led me to explore various programming languages and technologies including Python, C#, and C++ with a focus on full-stack web development and artificial intelligence.
+                    </p>
+                    <p>
+                        I'm passionate about building web applications and intelligent software that are not only functional, but also intuitive and user-friendly. I believe in continuous learning, whether through completing the AWS AI & Machine Learning Nanodegree or mentoring undergraduate students as a computer science tutor.
+                    </p>
+                    <p>
+                        When I'm not coding, I enjoy watching movies and listening to music.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-24" data-reveal style="@Fx.D(.4)">
+            <div class="center mb-12">
+                <h2 class="h2-lg mb-6">Professional Skills</h2>
+                <p class="section-sub">These are the technologies and programming languages I've worked with and continue to develop expertise in.</p>
+            </div>
+
+            <div class="grid grid-5 gap-6">
+                @for (var i = 0; i < PortfolioData.AboutSkills.Length; i++)
+                {
+                    var s = PortfolioData.AboutSkills[i];
+                    <div class="glass-panel about-skill" data-reveal style="@Fx.D(i * 0.1)">
+                        <h3>@s.Name</h3>
+                        <span class="level level-@s.Level.ToLowerInvariant()">@s.Level</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div data-reveal style="@Fx.D(.5)">
+            <div class="center mb-12"><h2 class="h2-lg mb-6">More About Me</h2></div>
+
+            <div class="grid grid-2-md gap-8">
+                @foreach (var list in PortfolioData.AboutInfoLists)
+                {
+                    <div class="glass-panel info-card">
+                        <div class="info-card-head">
+                            <div class="icon-box icon-box-purple mr-4"><Icon Name="@list.Icon" Class="ico-6 text-purple" /></div>
+                            <h3>@list.Title</h3>
+                        </div>
+                        <ul class="info-list">
+                            @foreach (var item in list.Items)
+                            {
+                                <li><Icon Name="@list.BulletIcon" Class="ico-4 text-purple mr-2" />@item</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

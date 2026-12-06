@@ -1,0 +1,183 @@
+@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+    <div class="hero-blobs">
+        <div class="blob blob-teal"></div>
+        <div class="blob blob-amber"></div>
+        <div class="blob blob-rose"></div>
+    </div>
+
+    <div class="container hero-inner">
+        <div class="hero-grid">
+            <div>
+                <div data-reveal class="mb-4">
+                    <span class="badge-pill badge-teal pulse-ring mb-4">Welcome to my portfolio</span>
+                </div>
+
+                <h1 class="hero-title" data-reveal style="@Fx.D(.2)">
+                    <span class="block">Hi, I'm </span>
+                    <span class="gradient-text">@SiteInfo.Name</span>
+                </h1>
+
+                <div class="hero-phrase" data-reveal style="@Fx.D(.3)">
+                    <HeroPhrase />
+                </div>
+
+                <p class="hero-copy" data-reveal style="@Fx.D(.4)">
+                    Passionate about programming and software development with expertise in Python, JavaScript, and C++.
+                    Building modern web applications using Node.js, React.js, and Next.js. Freelancer specializing in AI-powered solutions.
+                </p>
+
+                <div class="hero-actions" data-reveal style="@Fx.D(.5)">
+                    <a href="contact" class="btn btn-teal">
+                        Get in Touch <Icon Name="arrow-right" Class="ico-4 ml-2" />
+                    </a>
+                    <a href="projects" class="btn btn-secondary">View Projects</a>
+                </div>
+            </div>
+
+            <div class="hero-panel-wrap" data-reveal="scale" style="@Fx.D(.6)">
+                <div class="glass-panel hero-panel">
+                    <div class="hero-panel-tint"></div>
+                    <div class="hero-skill-grid">
+                        @foreach (var c in PortfolioData.HeroSkillCards)
+                        {
+                            <div class="glass-panel skill-card @c.Span">
+                                <div class="skill-card-head">
+                                    <Icon Name="@c.Icon" Class="ico-5 text-teal mr-2" />
+                                    <h3>@c.Title</h3>
+                                </div>
+                                <p>@c.Description</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+        <div class="mouse"><span></span></div>
+    </div>
+</section>
+
+<!-- ============================ ABOUT ============================ -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="badge-pill badge-teal mb-4">About Me</span>
+            <h2 class="section-title">Who I Am</h2>
+            <p class="section-sub">
+                I'm a Computer Science student specializing in AI &amp; ML. Passionate about programming, AI integration, and building innovative web applications.
+            </p>
+        </div>
+
+        <div class="grid grid-3 gap-8">
+            <div class="glass-panel feature-card" data-reveal style="@Fx.D(.1)">
+                <div class="icon-box icon-box-lg mx-auto mb-6"><Icon Name="code" Class="ico-8 text-teal" /></div>
+                <h3>Web Development</h3>
+                <p>Experienced in building modern, responsive web applications using React.js, Next.js, and Node.js.</p>
+            </div>
+            <div class="glass-panel feature-card" data-reveal style="@Fx.D(.2)">
+                <div class="icon-box icon-box-lg mx-auto mb-6"><Icon Name="graduation-cap" Class="ico-8 text-teal" /></div>
+                <h3>Computer Science</h3>
+                <p>Strong foundation in algorithms, data structures, and programming principles.</p>
+            </div>
+            <div class="glass-panel feature-card" data-reveal style="@Fx.D(.3)">
+                <div class="icon-box icon-box-lg mx-auto mb-6"><Icon Name="briefcase" Class="ico-8 text-teal" /></div>
+                <h3>AI &amp; Machine Learning</h3>
+                <p>Specializing in artificial intelligence and machine learning algorithms and applications.</p>
+            </div>
+        </div>
+
+        <div class="center mt-12" data-reveal style="@Fx.D(.4)">
+            <a href="about" class="btn btn-teal">More About Me <Icon Name="arrow-right" Class="ico-4 ml-2" /></a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================ SKILLS ============================ -->
+<section class="section">
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="badge-pill badge-teal mb-4">Skills</span>
+            <h2 class="section-title">Tech Stack</h2>
+            <p class="section-sub">A collection of technologies I work with to build web applications and solve complex problems.</p>
+        </div>
+
+        <div class="grid grid-2 gap-8 narrow">
+            @for (var i = 0; i < PortfolioData.TechStack.Length; i++)
+            {
+                var tech = PortfolioData.TechStack[i];
+                <div class="glass-panel tech-card" data-reveal="@(i % 2 == 0 ? "left" : "right")" style="@Fx.D(i * 0.1)">
+                    <div class="tech-card-head">
+                        <h3>@tech.Name</h3>
+                        <span>@tech.Proficiency%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" style="--w:@(tech.Proficiency)%"></div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ============================ FEATURED PROJECTS ============================ -->
+<section class="section section-alt" id="projects">
+    <div class="container">
+        <div class="section-head" data-reveal>
+            <span class="badge-pill badge-teal mb-4">Portfolio</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-sub">A selection of my recent web development and programming projects.</p>
+        </div>
+
+        <div class="grid grid-3 gap-8">
+            @for (var i = 0; i < PortfolioData.FeaturedProjects.Length; i++)
+            {
+                var p = PortfolioData.FeaturedProjects[i];
+                <div class="glass-panel project-simple" data-reveal style="@Fx.D(i * 0.1)">
+                    <div class="project-img h-48"><img src="@p.Image" alt="@p.Title" loading="lazy" /></div>
+                    <div class="p-6">
+                        <h3 class="project-title">@p.Title</h3>
+                        <p class="muted mb-4">@p.Description</p>
+                        <div class="tag-row mb-6">
+                            @foreach (var tag in p.Tags)
+                            {
+                                <span class="tag">@tag</span>
+                            }
+                        </div>
+                        <div class="between">
+                            <a href="projects" class="link-teal">View Details <Icon Name="arrow-right" Class="ico-4 ml-2" /></a>
+                            <a href="@p.Code" target="_blank" rel="noopener noreferrer" class="link-muted">
+                                <Icon Name="github" Class="ico-4 mr-15" /> Source Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="center mt-12" data-reveal style="@Fx.D(.4)">
+            <a href="projects" class="btn btn-teal">View All Projects <Icon Name="arrow-right" Class="ico-4 ml-2" /></a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================ CONTACT CTA ============================ -->
+<section class="section" id="contact">
+    <div class="container">
+        <div class="glass-panel cta-card" data-reveal="scale">
+            <div class="icon-box icon-box-lg round mx-auto mb-6"><Icon Name="star" Class="ico-8 text-teal" /></div>
+            <h2>Let's Work Together</h2>
+            <p>
+                I'm currently available for freelance work and open to new opportunities.
+                If you have a project in mind or want to collaborate, let's connect!
+            </p>
+            <a href="contact" class="btn btn-teal btn-lg">Get in Touch <Icon Name="arrow-right" Class="ico-4 ml-2" /></a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,24 @@
+@* Inline Lucide icon. Usage: <Icon Name="github" Class="ico-5 text-teal" /> *@
+<svg xmlns="http://www.w3.org/2000/svg" class="ico @Class" width="24" height="24" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">@((MarkupString)Markup)</svg>
+
+@code {
+    private static readonly Dictionary<string, string> Aliases = new()
+    {
+        ["bar-chart"] = "chart-no-axes-column-increasing",
+        ["home"] = "house",
+        ["check-circle-2"] = "circle-check",
+    };
+
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter] public string? Class { get; set; }
+
+    private string Markup
+    {
+        get
+        {
+            var key = Aliases.TryGetValue(Name, out var a) ? a : Name;
+            return IconData.Paths.TryGetValue(key, out var m) ? m : string.Empty;
+        }
+    }
+}

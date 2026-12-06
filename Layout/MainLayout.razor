@@ -1,0 +1,111 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<div class="app">
+    <!-- Global particle background (initialised from wwwroot/js/site.js) -->
+    <div class="particles-layer"><div id="tsparticles"></div></div>
+
+    <header>
+        <nav class="navbar" id="navbar">
+            <div class="container navbar-inner">
+                <NavLink href="" Match="NavLinkMatch.All" class="brand">@SiteInfo.Initials</NavLink>
+
+                <div class="nav-desktop">
+                    @foreach (var (text, href) in SiteInfo.NavLinks)
+                    {
+                        <NavLink href="@href" Match="@(href == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)" class="nav-link">@text</NavLink>
+                    }
+                </div>
+
+                <button class="nav-toggle" aria-label="Menu" aria-expanded="@(menuOpen ? "true" : "false")" type="button" @onclick="ToggleMenu">
+                    @if (menuOpen) { <Icon Name="x" Class="ico-6" /> } else { <Icon Name="menu" Class="ico-6" /> }
+                </button>
+            </div>
+
+            <div class="nav-mobile @(menuOpen ? "open" : null)">
+                <div class="nav-mobile-inner">
+                    @foreach (var (text, href) in SiteInfo.NavLinks)
+                    {
+                        <NavLink href="@href" Match="@(href == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)" class="nav-mobile-link">@text</NavLink>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        @if (loading)
+        {
+            <div class="page-loader" aria-label="Loading">
+                <div class="spinner"><span class="spinner-outer"></span><span class="spinner-inner"></span></div>
+            </div>
+        }
+        else
+        {
+            <div class="page-content" @key="@Nav.Uri">
+                @Body
+            </div>
+        }
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">@SiteInfo.Initials</div>
+                    <p>@SiteInfo.FooterBlurb</p>
+                </div>
+                <div class="footer-connect">
+                    <p class="footer-connect-title">Connect with me</p>
+                    <div class="social-row">
+                        <a href="@SiteInfo.GitHub" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub"><Icon Name="github" Class="ico-5" /></a>
+                        <a href="@SiteInfo.LinkedIn" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn"><Icon Name="linkedin" Class="ico-5" /></a>
+                        <a href="mailto:@SiteInfo.Email" class="social-circle" aria-label="Email"><Icon Name="mail" Class="ico-5" /></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copy">&copy; @DateTime.Now.Year @SiteInfo.Name. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scroll-top" aria-label="Scroll to top" type="button">
+        <Icon Name="arrow-up" Class="ico-5" />
+    </button>
+</div>
+
+@code {
+    private bool loading = true;
+    private bool menuOpen;
+
+    protected override void OnInitialized() => Nav.LocationChanged += OnLocationChanged;
+
+    private void ToggleMenu() => menuOpen = !menuOpen;
+
+    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        menuOpen = false;
+        _ = JS.InvokeVoidAsync("portfolio.scrollTop");
+        StateHasChanged();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("portfolio.initChrome");
+            await Task.Delay(1000); // same short "loading" splash as the original template
+            loading = false;
+            StateHasChanged();
+            return;
+        }
+
+        if (!loading)
+        {
+            await JS.InvokeVoidAsync("portfolio.refresh");
+        }
+    }
+
+    public void Dispose() => Nav.LocationChanged -= OnLocationChanged;
+}

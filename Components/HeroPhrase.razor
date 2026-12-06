@@ -1,0 +1,32 @@
+@implements IDisposable
+@* Cycles through the hero job titles every 3 seconds. *@
+<span class="hero-phrase-text">
+    @foreach (var (ch, i) in Current.Select((c, i) => (c, i)))
+    {
+        <span @key="@($"{index}-{i}")" class="char" style="animation-delay:@((0.03 * i).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))s">@(ch == ' ' ? " " : ch.ToString())</span>
+    }
+</span>
+
+@code {
+    private readonly CancellationTokenSource cts = new();
+    private int index;
+    private string Current => SiteInfo.HeroPhrases[index];
+
+    protected override void OnInitialized() => _ = LoopAsync();
+
+    private async Task LoopAsync()
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(3));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(cts.Token))
+            {
+                index = (index + 1) % SiteInfo.HeroPhrases.Length;
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    public void Dispose() => cts.Cancel();
+}
